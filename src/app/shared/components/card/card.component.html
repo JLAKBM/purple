@@ -1,0 +1,27 @@
+<div
+  class="card"
+  [class.clickable]="clickable()"
+  [class.face-up]="faceUp()"
+  [class.red-card]="faceUp() && card().color === 'red'"
+  [class.black-card]="faceUp() && card().color === 'black'"
+  (click)="onClick()"
+  [@cardFlip]="faceUp() ? 'faceUp' : 'faceDown'"
+>
+  @if (faceUp()) {
+    <div class="card-face card-front">
+      <div class="card-header">
+        <span [class]="colorClass()">{{ card().value }}</span>
+      </div>
+      <div class="card-suit" [class]="colorClass()">
+        {{ card().suit }}
+      </div>
+      <div class="card-footer">
+        <span [class]="colorClass()">{{ card().value }}</span>
+      </div>
+    </div>
+  } @else {
+    <div class="card-face card-back">
+      <div class="card-back-pattern">Purple</div>
+    </div>
+  }
+</div>

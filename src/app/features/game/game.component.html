@@ -1,0 +1,50 @@
+<div class="game-page">
+  <app-game-header
+    [currentPlayer]="currentPlayer()"
+    [successCounter]="gameState().successCounter"
+    [globalCounter]="gameState().globalCounter"
+    [deckRemaining]="remainingCards()"
+  />
+
+  <div class="game-content">
+    <div class="game-main">
+      <div class="game-section">
+        @if (currentDrawCardsSignal().length > 0) {
+          <app-card-animation
+            [cards]="currentDrawCardsSignal()"
+            [animating]="isAnimatingSignal()"
+            (animationComplete)="onAnimationComplete()"
+          />
+        } @else if (displayedResultSignal()) {
+          <div class="prediction-result">
+            <div class="result-content" [class.success]="displayedResultSignal()!.success" [class.failure]="!displayedResultSignal()!.success">
+              <h3>{{ displayedResultSignal()!.success ? 'Réussite !' : 'Échec !' }}</h3>
+              <p class="result-prediction">{{ displayedResultSignal()!.predictionName }}</p>
+              <p class="result-player">{{ displayedResultSignal()!.playerName }}</p>
+            </div>
+          </div>
+        } @else {
+          <div class="empty-animation-state">
+            <p>En attente de la prochaine prédiction...</p>
+          </div>
+        }
+      </div>
+
+      <div class="game-section">
+        <app-prediction-panel
+          [isFirstDraw]="isFirstDraw()"
+          [canPassTurn]="canPassTurn()"
+          [availableSuits]="gameState().config.suits"
+          (predictionSelected)="onPredictionMade($event)"
+          (passTurn)="onPassTurn()"
+          (createCustomPrediction)="onCreateCustomPrediction()"
+        />
+      </div>
+    </div>
+
+    <div class="game-sidebar">
+      <app-card-history [history]="drawHistory()" />
+      <app-statistics-panel />
+    </div>
+  </div>
+</div>

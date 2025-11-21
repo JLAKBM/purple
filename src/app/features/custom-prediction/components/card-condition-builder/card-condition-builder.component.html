@@ -1,0 +1,15 @@
+<div class="condition-builder">
+  <div class="condition-field">
+    <label>Nombre de cartes</label>
+    <input
+      type="number"
+      [value]="condition().number || ''"
+      (input)="updateNumber($any($event.target).value)"
+      min="1"
+      class="input"
+      placeholder="Nombre"
+    />
+  </div>
+
+  <button class="btn-remove" (click)="onRemove()">Supprimer</button>
+</div>

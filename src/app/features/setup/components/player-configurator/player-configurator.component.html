@@ -1,0 +1,22 @@
+<div class="player-configurator">
+  @for (player of players(); track $index) {
+    <div class="player-item">
+      <div class="player-field">
+        <label>Joueur {{ $index + 1 }}</label>
+        <input
+          type="text"
+          [value]="player"
+          (input)="updatePlayerName($index, $any($event.target).value)"
+          placeholder="Nom du joueur"
+          class="input"
+        />
+      </div>
+
+      @if (players().length > 2) {
+        <button class="btn-remove" (click)="onRemovePlayer($index)" type="button">
+          Supprimer
+        </button>
+      }
+    </div>
+  }
+</div>

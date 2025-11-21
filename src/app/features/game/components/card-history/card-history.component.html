@@ -1,0 +1,49 @@
+<div class="card-history" [class.collapsed]="isCollapsedSignal()">
+  <div class="history-header" (click)="toggleCollapse()">
+    <h3>Historique</h3>
+    <button class="collapse-toggle">
+      {{ isCollapsedSignal() ? '▼' : '▲' }}
+    </button>
+  </div>
+
+  <div class="history-list" [class.hidden]="isCollapsedSignal()">
+    @if (history().length === 0) {
+      <div class="empty-state">Aucune carte tirée pour le moment</div>
+    }
+
+    @for (item of reversedHistory(); track item.id) {
+      @if (isDrawHistory(item)) {
+        <div class="history-item" [class.success]="item.success" [class.failure]="!item.success">
+          <div class="item-header">
+            <span class="player-name">{{ item.playerName }}</span>
+            <span class="prediction-name">{{ item.predictionName }}</span>
+            <span class="result-badge" [class.success]="item.success">
+              {{ item.success ? '✓' : '✗' }}
+            </span>
+          </div>
+          <div class="item-cards">
+            @for (card of item.cards; track card.id; let isLast = $last) {
+              <div class="card-wrapper" [class.last-card]="isLast">
+                <app-card [card]="card" [faceUp]="true" />
+                @if (isLast) {
+                  <div class="last-card-indicator">Dernière carte</div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+
+      @if (isFailureSeparator(item)) {
+        <div class="failure-separator">
+          <div class="separator-line"></div>
+          <div class="separator-content">
+            <span class="separator-player">{{ item.playerName }} a échoué</span>
+            <span class="separator-counter">Compteur global: {{ item.globalCounter }}</span>
+          </div>
+          <div class="separator-line"></div>
+        </div>
+      }
+    }
+  </div>
+</div>

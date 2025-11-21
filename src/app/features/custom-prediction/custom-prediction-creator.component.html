@@ -1,0 +1,47 @@
+<app-modal [isOpen]="isOpen()" title="Créer une prédiction personnalisée" (closed)="cancel()">
+  <div class="creator-form">
+    <div class="form-field">
+      <label>Nom de la prédiction</label>
+      <input
+        type="text"
+        [(ngModel)]="nameSignal"
+        placeholder="Ex: Corbeau"
+        class="input"
+      />
+    </div>
+
+    <div class="form-field checkbox">
+      <label>
+        <input type="checkbox" [(ngModel)]="isOrderMatterSignal" />
+        L'ordre des cartes compte
+      </label>
+    </div>
+
+    <div class="conditions-section">
+      <div class="section-header">
+        <h4>Conditions des cartes</h4>
+        <button class="btn-add" (click)="addCondition()">+ Ajouter</button>
+      </div>
+
+      @for (condition of cardConditionsSignal(); track $index) {
+        <app-card-condition-builder
+          [condition]="condition"
+          [index]="$index"
+          (conditionChanged)="onConditionChanged($event)"
+          (removeCondition)="removeCondition($event)"
+        />
+      }
+    </div>
+
+    <div class="form-actions">
+      <button class="btn-cancel" (click)="cancel()">Annuler</button>
+      <button
+        class="btn-create"
+        (click)="createPrediction()"
+        [disabled]="!nameSignal() || cardConditionsSignal().length === 0"
+      >
+        Créer
+      </button>
+    </div>
+  </div>
+</app-modal>

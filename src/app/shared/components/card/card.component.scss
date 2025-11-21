@@ -1,0 +1,75 @@
+.card {
+  width: 120px;
+  height: 180px;
+  position: relative;
+  perspective: 1000px;
+  cursor: default;
+  transition: transform 0.3s ease;
+
+  &.clickable {
+    cursor: pointer;
+
+    &:hover {
+      transform: translateY(-5px);
+    }
+  }
+
+  &.red-card .card-face {
+    border-color: #ef4444;
+    background: #fef2f2;
+  }
+
+  &.black-card .card-face {
+    border-color: #1f2937;
+    background: #f9fafb;
+  }
+
+  .card-face {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 12px;
+    background: white;
+    border: 2px solid #e5e7eb;
+  }
+
+  .card-front {
+    .card-header,
+    .card-footer {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .card-footer {
+      text-align: right;
+    }
+
+    .card-suit {
+      font-size: 1.25rem;
+      font-weight: 600;
+      text-align: center;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+
+  .card-back {
+    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+    color: white;
+    justify-content: center;
+    align-items: center;
+
+    .card-back-pattern {
+      font-size: 1.5rem;
+      font-weight: bold;
+      text-align: center;
+      opacity: 0.5;
+    }
+  }
+}

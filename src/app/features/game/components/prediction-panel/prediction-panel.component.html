@@ -1,0 +1,88 @@
+<div class="prediction-panel">
+  <h3>Choisissez votre prédiction</h3>
+
+  <div class="prediction-groups">
+    <!-- Couleurs -->
+    <div class="prediction-group">
+      <h4>Couleurs</h4>
+      <div class="prediction-buttons">
+        <button class="btn-prediction red" (click)="selectPrediction('RED')">Rouge</button>
+        <button class="btn-prediction black" (click)="selectPrediction('BLACK')">Noir</button>
+      </div>
+    </div>
+
+    <!-- Comparaison -->
+    @if (!isFirstDraw()) {
+      <div class="prediction-group">
+        <h4>Comparaison</h4>
+        <div class="prediction-buttons">
+          <button class="btn-prediction" (click)="selectPlusOrMinus('PLUS')">Plus</button>
+          <button class="btn-prediction" (click)="selectPlusOrMinus('MINUS')">Moins</button>
+        </div>
+      </div>
+    }
+
+    <!-- Signe spécifique -->
+    <div class="prediction-group">
+      <h4>Signe spécifique</h4>
+      <div class="prediction-form">
+        <select [(ngModel)]="selectedSuitSignal" class="input">
+          <option value="">Choisir un signe</option>
+          @for (suit of availableSuits(); track suit.name) {
+            <option [value]="suit.name">{{ suit.name }}</option>
+          }
+        </select>
+        <button
+          class="btn-prediction"
+          (click)="selectSuitPrediction()"
+          [disabled]="!selectedSuitSignal()"
+        >
+          Valider
+        </button>
+      </div>
+    </div>
+
+    <!-- Purple -->
+    <div class="prediction-group">
+      <h4>Purple (N×2 cartes)</h4>
+      <div class="prediction-form">
+        <input
+          type="number"
+          [(ngModel)]="purpleNumberSignal"
+          min="1"
+          max="10"
+          class="input"
+        />
+        <button class="btn-prediction purple" (click)="selectPurple()">Purple</button>
+      </div>
+    </div>
+
+    <!-- Prédictions personnalisées -->
+    @if (customPredictions().length > 0) {
+      <div class="prediction-group">
+        <h4>Prédictions personnalisées</h4>
+        <div class="prediction-buttons">
+          @for (custom of customPredictions(); track custom.name) {
+            <button class="btn-prediction custom" (click)="selectCustomPrediction(custom)">
+              {{ custom.name }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="panel-actions">
+    <button class="btn-create" (click)="onCreateCustomPrediction()">
+      + Créer une prédiction
+    </button>
+    <button
+      class="btn-pass"
+      [disabled]="!canPassTurn()"
+      (click)="onPassTurn()"
+      [class.disabled]="!canPassTurn()"
+    >
+      Passer le tour
+    </button>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+.counter-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  &.small {
+    padding: 0.5rem;
+  }
+
+  &.large {
+    padding: 2rem;
+  }
+
+  .counter-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .counter-value {
+    font-weight: bold;
+    transition: all 0.3s ease;
+  }
+}

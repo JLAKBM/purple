@@ -1,0 +1,8 @@
+<div class="counter-display" [class]="size()">
+  @if (label()) {
+    <div class="counter-label">{{ label() }}</div>
+  }
+  <div class="counter-value" [class]="colorClass() + ' ' + sizeClass()" [@counterIncrease]="value()">
+    {{ value() }}
+  </div>
+</div>

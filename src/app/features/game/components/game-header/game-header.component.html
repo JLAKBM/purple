@@ -1,0 +1,27 @@
+<div class="game-header">
+  <div class="header-main">
+    <div class="current-player">
+      <app-player-badge
+        [name]="currentPlayer().name"
+        [active]="true"
+        [counter]="successCounter()"
+      />
+    </div>
+
+    <div class="counters">
+      <app-counter-display
+        [value]="globalCounter()"
+        label="Compteur Global"
+        [threshold]="0"
+        size="large"
+      />
+    </div>
+
+    <div class="deck-info">
+      <div class="deck-remaining">
+        <span class="label">Cartes restantes</span>
+        <span class="value">{{ deckRemaining() }}</span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<div class="setup-page">
+  <div class="setup-container">
+    <div class="setup-header">
+      <h1>Configuration du jeu Purple</h1>
+      <p>Configurez votre jeu de cartes et ajoutez les joueurs</p>
+    </div>
+
+    <div class="setup-content">
+      <section class="setup-section">
+        <div class="section-header">
+          <h2>Signes des cartes</h2>
+          <button class="btn-add" (click)="addSuit()">+ Ajouter un signe</button>
+        </div>
+        <app-suit-configurator
+          [suits]="suitsSignal()"
+          (suitsChanged)="onSuitsChanged($event)"
+          (removeSuit)="removeSuit($event)"
+        />
+        <div class="total-cards">
+          Total de cartes: {{ totalCards() }}
+          @if (totalCards() < 32) {
+            <span class="warning">(Minimum 32 cartes requises)</span>
+          }
+        </div>
+      </section>
+
+      <section class="setup-section">
+        <div class="section-header">
+          <h2>Joueurs</h2>
+          <button class="btn-add" (click)="addPlayer()">+ Ajouter un joueur</button>
+        </div>
+        <app-player-configurator
+          [players]="playersSignal()"
+          (playersChanged)="onPlayersChanged($event)"
+          (removePlayer)="removePlayer($event)"
+        />
+      </section>
+
+      <div class="setup-actions">
+        <button
+          class="btn-start"
+          [disabled]="!isValidConfig()"
+          (click)="startGame()"
+          type="button"
+        >
+          Commencer la partie
+        </button>
+        @if (!isValidConfig()) {
+          <div class="validation-message">
+            <p>Veuillez vérifier :</p>
+            <ul>
+              @if (suitsSignal().length < 2) {
+                <li>Au moins 2 signes différents</li>
+              }
+              @if (playersSignal().length < 2) {
+                <li>Au moins 2 joueurs</li>
+              }
+              @if (totalCards() < 32) {
+                <li>Au moins 32 cartes au total</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

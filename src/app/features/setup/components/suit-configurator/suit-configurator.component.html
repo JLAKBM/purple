@@ -1,0 +1,46 @@
+<div class="suit-configurator">
+  @for (suit of suits(); track $index) {
+    <div class="suit-item">
+      <div class="suit-field">
+        <label>Nom du signe</label>
+        <input
+          type="text"
+          [value]="suit.name"
+          (input)="updateSuitName($index, $any($event.target).value)"
+          placeholder="Ex: Cœur"
+          class="input"
+        />
+      </div>
+
+      <div class="suit-field">
+        <label>Couleur</label>
+        <select
+          [value]="suit.color"
+          (change)="updateSuitColor($index, $any($event.target).value)"
+          class="input"
+        >
+          <option value="red">Rouge</option>
+          <option value="black">Noir</option>
+        </select>
+      </div>
+
+      <div class="suit-field">
+        <label>Nombre de cartes</label>
+        <input
+          type="number"
+          [value]="suit.cardCount"
+          (input)="updateSuitCardCount($index, +$any($event.target).value)"
+          min="1"
+          max="20"
+          class="input"
+        />
+      </div>
+
+      @if (suits().length > 2) {
+        <button class="btn-remove" (click)="onRemoveSuit($index)" type="button">
+          Supprimer
+        </button>
+      }
+    </div>
+  }
+</div>

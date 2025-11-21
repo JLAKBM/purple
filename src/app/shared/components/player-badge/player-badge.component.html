@@ -1,0 +1,6 @@
+<div class="player-badge" [class.active]="active()">
+  <div class="player-name">{{ name() }}</div>
+  @if (counter() > 0) {
+    <div class="player-counter">{{ counter() }}</div>
+  }
+</div>

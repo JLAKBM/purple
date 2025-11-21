@@ -1,0 +1,44 @@
+<div class="statistics-panel">
+  <h3>Statistiques</h3>
+
+  <div class="stats-sections">
+    <!-- Statistiques globales -->
+    <div class="stats-section">
+      <h4>Global</h4>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-label">Total cartes tirées</span>
+          <span class="stat-value">{{ globalStats().totalCardsDrawn }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Paquets utilisés</span>
+          <span class="stat-value">{{ deckUsedCount() }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Record compteur global</span>
+          <span class="stat-value highlight">{{ globalStats().currentGlobalCounterRecord }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Classement des joueurs -->
+    <div class="stats-section">
+      <h4>Classement</h4>
+      <div class="leaderboard">
+        @for (entry of leaderboard(); track entry.name) {
+          <div class="leaderboard-item" [class.top]="entry.position === 1">
+            <div class="position">{{ entry.position }}</div>
+            <div class="player-info">
+              <div class="player-name">{{ entry.name }}</div>
+              <div class="player-stats">
+                <span>{{ entry.totalCardsDrawn }} cartes</span>
+                <span>Meilleure série: {{ entry.bestStreak }}</span>
+              </div>
+            </div>
+            <div class="success-rate">{{ entry.successRate | percentage }}</div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="card-animation-zone">
+  @if (cards().length > 0) {
+    <div class="cards-container">
+      @for (card of cards(); track $index) {
+        <div class="card-wrapper" [@cardSlideIn]>
+          <div class="card-container">
+            <app-card
+              [card]="card"
+              [faceUp]="isCardRevealed($index)"
+              [clickable]="isLastCardWaiting($index)"
+              [appPulse]="isLastCardWaiting($index)"
+              (cardClicked)="onCardClick($index)"
+            />
+            @if (isLastCardWaiting($index)) {
+              <div class="click-indicator">
+                <span>Cliquez pour révéler</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <p>En attente de la prochaine prédiction...</p>
+    </div>
+  }
+</div>
